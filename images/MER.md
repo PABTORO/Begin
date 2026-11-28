@@ -1,12 +1,12 @@
-merDiagram
-    PRODUCTOR ||--o{ RECEPCION : "entrega leche en"
-    CENTRO_ACOPIO ||--o{ RECEPCION : "recibe en"
-    RECEPCION ||--|| LOTE_PRODUCCION : "genera"
-    LOTE_PRODUCCION ||--o{ RESULTADO_LABORATORIO : "se evalua en"
-    LOTE_PRODUCCION ||--o{ PRODUCTO_TERMINADO : "procesa"
-    CLIENTE ||--o{ PEDIDO : "realiza"
-    PEDIDO ||--|{ DETALLE_PEDIDO : "contiene"
-    PRODUCTO_TERMINADO ||--o{ DETALLE_PEDIDO : "se incluye en"
+erDiagram
+    PRODUCTOR ||--o{ RECEPCION : entrega
+    CENTRO_ACOPIO ||--o{ RECEPCION : recibe
+    RECEPCION ||--|| LOTE_PRODUCCION : genera
+    LOTE_PRODUCCION ||--o{ RESULTADO_LABORATORIO : evalua
+    LOTE_PRODUCCION ||--o{ PRODUCTO_TERMINADO : procesa
+    CLIENTE ||--o{ PEDIDO : realiza
+    PEDIDO ||--|{ DETALLE_PEDIDO : contiene
+    PRODUCTO_TERMINADO ||--o{ DETALLE_PEDIDO : incluye
 
     PRODUCTOR {
         int id_productor PK
@@ -72,8 +72,8 @@ merDiagram
     }
 
     DETALLE_PEDIDO {
-        int id_pedido PK, FK
-        int id_producto PK, FK
+        int id_pedido PK_FK
+        int id_producto PK_FK
         int cantidad
         decimal precio_unitario
     }
