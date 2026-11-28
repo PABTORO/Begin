@@ -1,4 +1,4 @@
-erDiagram
+
     PRODUCTOR ||--o{ RECEPCION : entrega
     CENTRO_ACOPIO ||--o{ RECEPCION : recibe
     RECEPCION ||--|| LOTE_PRODUCCION : genera
